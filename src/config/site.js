@@ -8,11 +8,13 @@
  */
 
 /**
- * PLACEHOLDER — Dominio definitivo del sitio.
- * Reemplazar con el dominio real (ej: https://www.koderix.com).
+ * Dominio publicado del sitio.
+ * Hoy: GitHub Pages de la organización (repo Koderix/koderix.github.io).
+ * Para migrar al dominio propio (ej: https://www.koderix.com) cambiar acá
+ * y agregar un archivo CNAME en public/ + el registro DNS correspondiente.
  * Se usa en: canonical, Open Graph, sitemap.xml y robots.txt.
  */
-export const siteUrl = 'https://www.koderix.com'
+export const siteUrl = 'https://koderix.github.io'
 
 /** Información básica de la marca. */
 export const site = {
