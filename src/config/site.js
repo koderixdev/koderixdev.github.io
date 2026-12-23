@@ -8,13 +8,12 @@
  */
 
 /**
- * Dominio publicado del sitio.
- * Hoy: GitHub Pages de la organización (repo Koderix/koderix.github.io).
+ * Dominio publicado del sitio (GitHub Pages — repo koderixdev/koderixdev.github.io).
  * Para migrar al dominio propio (ej: https://www.koderix.com) cambiar acá
  * y agregar un archivo CNAME en public/ + el registro DNS correspondiente.
  * Se usa en: canonical, Open Graph, sitemap.xml y robots.txt.
  */
-export const siteUrl = 'https://koderix.github.io'
+export const siteUrl = 'https://koderixdev.github.io'
 
 /** Información básica de la marca. */
 export const site = {
