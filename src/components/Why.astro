@@ -1,0 +1,204 @@
+---
+const reasons = [
+  {
+    n: '01',
+    title: 'Soluciones pensadas para problemas reales',
+    desc: 'No partimos de una tecnología buscando un uso. Partimos de tu problema y elegimos lo que mejor lo resuelve.',
+  },
+  {
+    n: '02',
+    title: 'Desarrollo personalizado, no soluciones genéricas',
+    desc: 'Cada negocio opera distinto. La herramienta se construye alrededor de cómo trabajás vos.',
+  },
+  {
+    n: '03',
+    title: 'Tecnología de primer nivel',
+    desc: 'Usamos las mejores herramientas disponibles en el mercado para cada proyecto, priorizando rendimiento, escalabilidad y calidad.',
+  },
+  {
+    n: '04',
+    title: 'Eficiencia y optimización de recursos',
+    desc: 'Invertís en lo que realmente mueve la aguja. Nosotros nos ocupamos de que cada parte tenga un propósito.',
+  },
+  {
+    n: '05',
+    title: 'Sistemas preparados para crecer',
+    desc: 'Lo que hoy resuelve 10 operaciones, mañana tiene que resolver 1.000 sin empezar de cero.',
+  },
+  {
+    n: '06',
+    title: 'Comunicación directa',
+    desc: 'Hablás con quienes diseñan y desarrollan tu solución. Sin cadenas de intermediarios ni mensajes perdidos.',
+  },
+  {
+    n: '07',
+    title: 'Enfoque en resultados',
+    desc: 'El éxito se mide en tiempo recuperado, errores evitados y ventas concretadas, no en líneas de código.',
+  },
+  {
+    n: '08',
+    title: 'Capacidad para proyectos simples y complejos',
+    desc: 'Desde automatizar una tarea puntual hasta construir la infraestructura digital completa de una empresa.',
+  },
+]
+---
+
+<section class="section section--alt why" id="por-que">
+  <div class="container">
+    <div class="why__layout">
+      <div class="why__intro">
+        <div class="why__sticky">
+          <p class="eyebrow" data-reveal>05 · Por qué Koderix</p>
+          <h2 class="section-title" data-reveal style="--reveal-delay:.08s">
+            Tecnología que trabaja para vos.
+          </h2>
+          <p class="section-lead" data-reveal style="--reveal-delay:.16s">
+            Un negocio no necesita más herramientas. Necesita que las que usa funcionen,
+            que se conecten entre sí y que le devuelvan tiempo. Eso es lo que construimos.
+          </p>
+
+          <div class="why__manifesto" data-reveal style="--reveal-delay:.24s">
+            <p>
+              Cualquier problema operativo, comercial o administrativo que pueda
+              resolverse con software, <span class="hl">merece una solución bien
+              desarrollada.</span>
+            </p>
+          </div>
+
+          <a class="btn btn--primary" href="#contacto" data-reveal style="--reveal-delay:.32s">
+            Contanos tu caso
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <ul class="why__grid">
+        {
+          reasons.map((r, i) => (
+            <li class="reason" data-reveal style={`--reveal-delay:${(i % 2) * 0.08}s`}>
+              <span class="reason__n">{r.n}</span>
+              <div>
+                <h3 class="reason__title">{r.title}</h3>
+                <p class="reason__desc">{r.desc}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .why__sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+
+  .why__manifesto {
+    margin-top: 2.2rem;
+    padding: clamp(1.2rem, 2.5vw, 1.7rem);
+    border-left: 2px solid var(--accent);
+    background: linear-gradient(90deg, var(--accent-soft), transparent 80%);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .why__manifesto p {
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .why__sticky .btn {
+    margin-top: 2rem;
+  }
+
+  /* ============ Grid de diferenciales ============ */
+  .why__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .reason {
+    background: var(--bg-2);
+    padding: clamp(1.4rem, 2.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    position: relative;
+    transition: background-color 0.4s var(--ease);
+  }
+
+  .reason::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 90% 70% at 20% 0%, var(--accent-soft), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.45s var(--ease);
+    pointer-events: none;
+  }
+
+  .reason:hover {
+    background: var(--surface);
+  }
+
+  .reason:hover::after {
+    opacity: 1;
+  }
+
+  .reason__n {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+  }
+
+  .reason__title {
+    font-size: clamp(1rem, 1.3vw, 1.14rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    position: relative;
+  }
+
+  .reason__desc {
+    color: var(--text-2);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 0.55rem;
+    position: relative;
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 980px) {
+    .why__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .why__sticky {
+      position: static;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .why__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

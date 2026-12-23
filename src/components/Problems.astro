@@ -1,0 +1,222 @@
+---
+const problems = [
+  {
+    n: '01',
+    title: 'Procesos manuales que consumen horas',
+    detail: 'Cargas, cálculos y trámites que se repiten todos los días y se llevan el tiempo de tu equipo.',
+    area: 'Operaciones',
+  },
+  {
+    n: '02',
+    title: 'Información dispersa en distintas plataformas',
+    detail: 'Datos en planillas, mensajería y herramientas que nunca terminan de hablar entre sí.',
+    area: 'Datos',
+  },
+  {
+    n: '03',
+    title: 'Errores por tareas repetitivas',
+    detail: 'El trabajo manual termina en descuidos: números mal cargados, pedidos duplicados, stock desalineado.',
+    area: 'Calidad',
+  },
+  {
+    n: '04',
+    title: 'Falta de control sobre ventas, stock y operaciones',
+    detail: 'Decisiones tomadas a ciegas, sin saber en tiempo real cómo está el negocio.',
+    area: 'Control',
+  },
+  {
+    n: '05',
+    title: 'Sistemas que no se comunican entre sí',
+    detail: 'La misma información se carga tres veces porque cada herramienta vive en su propio mundo.',
+    area: 'Integración',
+  },
+  {
+    n: '06',
+    title: 'Procesos que dependen de una persona',
+    detail: 'Si esa persona no está, la operación se detiene. El conocimiento vive en su cabeza, no en el sistema.',
+    area: 'Continuidad',
+  },
+  {
+    n: '07',
+    title: 'Falta de presencia digital y captación de clientes',
+    detail: 'Clientes potenciales buscan, comparan y compran en otro lado porque no te encuentran.',
+    area: 'Crecimiento',
+  },
+  {
+    n: '08',
+    title: 'Herramientas que ya no acompañan el crecimiento',
+    detail: 'Lo que funcionaba con 10 clientes se rompe con 100. El negocio creció y la tecnología quedó atrás.',
+    area: 'Escala',
+  },
+]
+---
+
+<section class="section section--alt problems" id="problemas">
+  <div class="container problems__layout">
+    <div class="problems__intro">
+      <div class="problems__sticky">
+        <p class="eyebrow" data-reveal>01 · Los problemas</p>
+        <h2 class="section-title" data-reveal style="--reveal-delay:.08s">
+          ¿Cuánto tiempo y oportunidades está perdiendo tu negocio?
+        </h2>
+        <p class="section-lead" data-reveal style="--reveal-delay:.16s">
+          La mayoría de los negocios no necesita "más tecnología". Necesita resolver algo
+          concreto que hoy les cuesta plata, tiempo o clientes. Si te reconocés en alguna
+          de estas situaciones, estamos hablando de vos.
+        </p>
+        <a class="problems__cta" href="#contacto" data-reveal style="--reveal-delay:.24s">
+          <span class="btn btn--ghost">Contanos cuál es la tuya</span>
+        </a>
+      </div>
+    </div>
+
+    <ol class="problems__list">
+      {
+        problems.map((p, i) => (
+          <li class="problem" data-reveal style={`--reveal-delay:${(i % 4) * 0.06}s`}>
+            <span class="problem__n">{p.n}</span>
+            <div class="problem__body">
+              <h3 class="problem__title">{p.title}</h3>
+              <p class="problem__detail">{p.detail}</p>
+            </div>
+            <span class="problem__area">{p.area}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .problems__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .problems__sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 2.5rem);
+  }
+
+  .problems__cta {
+    display: inline-block;
+    margin-top: 2rem;
+  }
+
+  /* ---- Lista editorial ---- */
+  .problems__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .problem {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    align-items: start;
+    padding-block: clamp(1.4rem, 2.5vw, 1.9rem);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    transition: background-color 0.4s var(--ease);
+  }
+
+  .problem::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: -1px;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .problem:hover {
+    background: linear-gradient(90deg, var(--accent-soft), transparent 55%);
+  }
+
+  .problem:hover::before {
+    transform: scaleY(1);
+  }
+
+  .problem__n {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-3);
+    letter-spacing: 0.08em;
+    padding-top: 0.4rem;
+    transition: color 0.3s var(--ease);
+  }
+
+  .problem:hover .problem__n {
+    color: var(--accent);
+  }
+
+  .problem__title {
+    font-size: clamp(1.05rem, 1.3vw, 1.22rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .problem__detail {
+    color: var(--text-2);
+    font-size: 0.94rem;
+    margin-top: 0.5rem;
+    max-width: 56ch;
+    line-height: 1.6;
+  }
+
+  .problem__area {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 0.32rem 0.7rem;
+    white-space: nowrap;
+    margin-top: 0.25rem;
+    transition:
+      color 0.3s var(--ease),
+      border-color 0.3s var(--ease);
+  }
+
+  .problem:hover .problem__area {
+    color: var(--accent);
+    border-color: var(--accent-line);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 940px) {
+    .problems__layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .problems__sticky {
+      position: static;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .problem {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem 1.1rem;
+    }
+
+    .problem__area {
+      grid-column: 2;
+      justify-self: start;
+      margin-top: 0.15rem;
+    }
+
+    .problem__n {
+      padding-top: 0.3rem;
+    }
+  }
+</style>

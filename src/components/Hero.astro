@@ -1,0 +1,843 @@
+---
+import { whatsappUrl } from '../config/site.js'
+
+const problems = [
+  'Procesos manuales',
+  'Datos dispersos',
+  'Sistemas desconectados',
+  'Sin control de operaciones',
+]
+
+const outputs = ['Más ventas', 'Menos trabajo manual', 'Control total', 'Escala real']
+---
+
+<section class="hero" id="inicio">
+  <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal>Software · Sistemas · Automatización</p>
+
+      <h1 class="hero__title" data-reveal style="--reveal-delay:.08s">
+        Tu negocio tiene problemas.<br />
+        <span class="hero__title-accent">Nosotros desarrollamos las soluciones.</span>
+      </h1>
+
+      <p class="hero__sub" data-reveal style="--reveal-delay:.16s">
+        Desarrollamos software, automatizamos procesos y conectamos sistemas para que tu
+        negocio funcione mejor. Desde una idea hasta una solución tecnológica completa.
+      </p>
+
+      <div class="hero__ctas" data-reveal style="--reveal-delay:.24s">
+        <a class="btn btn--primary btn--lg" href="#contacto">
+          Contanos qué necesitás
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#soluciones">Explorar soluciones</a>
+      </div>
+
+      <ul class="hero__meta" data-reveal style="--reveal-delay:.32s">
+        <li><span class="dot" aria-hidden="true"></span>Desarrollo a medida</li>
+        <li><span class="dot" aria-hidden="true"></span>Comunicación directa</li>
+        <li><span class="dot" aria-hidden="true"></span>Sistemas que escalan</li>
+      </ul>
+    </div>
+
+    <!-- Composición visual: problema → sistema → resultado -->
+    <div class="hero__visual" data-reveal style="--reveal-delay:.2s" aria-hidden="true">
+      <div class="panel">
+        <div class="panel__bar">
+          <span class="panel__dots"><i></i><i></i><i></i></span>
+          <span class="panel__title">koderix · motor de soluciones</span>
+          <span class="panel__status"><i class="pulse"></i>activo</span>
+        </div>
+
+        <div class="panel__body">
+          <!-- Entrada: problemas -->
+          <div class="col col--in">
+            <span class="col__label">problema</span>
+            <ul class="chips">
+              {
+                problems.map((p, i) => (
+                  <li class="chip chip--in" style={`--i:${i}`}>
+                    {p}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <!-- Conexiones -->
+          <svg class="wires" viewBox="0 0 120 260" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="wireGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="rgba(255,255,255,.18)"></stop>
+                <stop offset="100%" stop-color="var(--accent)"></stop>
+              </linearGradient>
+            </defs>
+            <path class="wire" d="M0 34 C60 34 60 130 120 130"></path>
+            <path class="wire" d="M0 100 C60 100 60 130 120 130"></path>
+            <path class="wire" d="M0 166 C60 166 60 130 120 130"></path>
+            <path class="wire" d="M0 232 C60 232 60 130 120 130"></path>
+            <circle class="packet p1" r="3" fill="var(--accent)"></circle>
+            <circle class="packet p2" r="3" fill="var(--accent)"></circle>
+            <circle class="packet p3" r="3" fill="var(--accent)"></circle>
+          </svg>
+
+          <!-- Núcleo -->
+          <div class="core">
+            <div class="core__ring"></div>
+            <div class="core__inner">
+              <svg viewBox="0 0 32 32" width="34" height="34">
+                <path d="M9 7.5v17" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"
+                ></path>
+                <path
+                  d="M21.5 7.5 13 16l8.5 8.5"
+                  stroke="#f4f6f8"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"></path>
+                <circle cx="23.5" cy="16" r="2.4" fill="var(--accent)"></circle>
+              </svg>
+            </div>
+            <span class="core__label">solución</span>
+          </div>
+
+          <!-- Conexiones salida -->
+          <svg class="wires wires--out" viewBox="0 0 120 260" preserveAspectRatio="none">
+            <path class="wire wire--out" d="M0 130 C60 130 60 40 120 40"></path>
+            <path class="wire wire--out" d="M0 130 C60 130 60 116 120 116"></path>
+            <path class="wire wire--out" d="M0 130 C60 130 60 192 120 192"></path>
+            <path class="wire wire--out" d="M0 130 C60 130 60 268 120 268"></path>
+            <circle class="packet p4" r="3" fill="var(--accent)"></circle>
+            <circle class="packet p5" r="3" fill="var(--accent)"></circle>
+          </svg>
+
+          <!-- Salida: resultados -->
+          <div class="col col--out">
+            <span class="col__label">resultado</span>
+            <ul class="chips">
+              {
+                outputs.map((o, i) => (
+                  <li class="chip chip--out" style={`--i:${i}`}>
+                    {o}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel__foot">
+          <span class="mono">estado: procesando</span>
+          <div class="meter"><i></i></div>
+          <span class="mono">última optimización: continua</span>
+        </div>
+      </div>
+
+      <!-- Widget flotante: métrica -->
+      <div class="float float--metric">
+        <span class="float__label">tiempo recuperado</span>
+        <span class="float__value">+32 h<span>/semana</span></span>
+        <svg class="float__spark" viewBox="0 0 100 30" preserveAspectRatio="none">
+          <path
+            d="M0 26 L14 22 L28 24 L42 16 L56 18 L70 10 L84 8 L100 3"
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2"></path>
+        </svg>
+        <span class="float__note">estimado en procesos automatizados</span>
+      </div>
+
+      <div class="float float--flow">
+        <span class="float__label">flujo automatizado</span>
+        <div class="flow">
+          <span class="flow__node">dato</span>
+          <span class="flow__line"></span>
+          <span class="flow__node flow__node--acc">regla</span>
+          <span class="flow__line"></span>
+          <span class="flow__node">acción</span>
+        </div>
+        <span class="float__note"><i class="pulse"></i>sin intervención manual</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#problemas" aria-label="Scroll: bajar a la siguiente sección">
+    <span class="hero__scroll-track"><i></i></span>
+    <span class="mono">scroll</span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 5rem));
+    padding-bottom: clamp(4rem, 8vw, 6rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero__grid-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 76px 76px;
+    mask-image: radial-gradient(ellipse 100% 80% at 30% 20%, #000 20%, transparent 78%);
+    opacity: 0.7;
+  }
+
+  .hero__glow {
+    position: absolute;
+    z-index: -1;
+    width: min(760px, 90vw);
+    aspect-ratio: 1;
+    right: -12%;
+    top: 4%;
+    background: radial-gradient(
+      circle,
+      rgba(200, 255, 77, 0.13) 0%,
+      rgba(200, 255, 77, 0.05) 40%,
+      transparent 70%
+    );
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+    width: min(100% - var(--gutter) * 2, var(--container));
+  }
+
+  .hero__title {
+    font-size: var(--fs-display);
+    font-weight: 600;
+    margin-top: 1.4rem;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+
+  .hero__title-accent {
+    color: var(--accent);
+    display: inline-block;
+  }
+
+  .hero__sub {
+    margin-top: 1.6rem;
+    color: var(--text-2);
+    max-width: 52ch;
+    font-size: clamp(1.02rem, 0.4vw + 0.95rem, 1.18rem);
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.2rem;
+  }
+
+  .hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+    margin-top: 2.4rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .hero__meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dot {
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ============ Panel visual ============ */
+  .hero__visual {
+    position: relative;
+    margin-bottom: clamp(90px, 11vw, 130px);
+  }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(21, 25, 34, 0.92), rgba(13, 16, 21, 0.94));
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow:
+      0 40px 80px -40px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(6px);
+  }
+
+  .panel__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.75rem 1rem;
+    padding-right: min(17rem, 48%);
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.025);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .panel__dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .panel__dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .panel__title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    order: 3;
+  }
+
+  .panel__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--accent);
+    order: 2;
+  }
+
+  .panel__dots {
+    order: 1;
+  }
+
+  .pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 rgba(200, 255, 77, 0.5);
+    }
+    50% {
+      opacity: 0.55;
+      box-shadow: 0 0 0 6px rgba(200, 255, 77, 0);
+    }
+  }
+
+  .panel__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px auto 56px minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+    padding: 1.4rem 1.1rem;
+    min-height: 300px;
+  }
+
+  .col__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+    margin-bottom: 0.7rem;
+    text-align: center;
+  }
+
+  .chips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .chip {
+    font-size: 0.76rem;
+    line-height: 1.3;
+    padding: 0.5rem 0.65rem;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--text-2);
+    text-align: center;
+    animation: chipIn 0.6s var(--ease) backwards;
+    animation-delay: calc(var(--i) * 0.12s + 0.5s);
+  }
+
+  @keyframes chipIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+  }
+
+  .chip--out {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--text);
+    animation-name: chipInOut;
+  }
+
+  @keyframes chipInOut {
+    from {
+      opacity: 0;
+      transform: translateX(10px);
+    }
+  }
+
+  .wires {
+    width: 100%;
+    height: 240px;
+    overflow: visible;
+  }
+
+  .wire {
+    fill: none;
+    stroke: url(#wireGrad);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 5;
+    opacity: 0.55;
+    animation: dash 3s linear infinite;
+  }
+
+  .wire--out {
+    stroke: var(--accent-line);
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -36;
+    }
+  }
+
+  .packet {
+    opacity: 0.9;
+  }
+
+  .p1 {
+    offset-path: path('M0 34 C60 34 60 130 120 130');
+    animation: travel 3.2s linear infinite;
+  }
+  .p2 {
+    offset-path: path('M0 100 C60 100 60 130 120 130');
+    animation: travel 3.2s linear 0.8s infinite;
+  }
+  .p3 {
+    offset-path: path('M0 166 C60 166 60 130 120 130');
+    animation: travel 3.2s linear 1.6s infinite;
+  }
+  .p4 {
+    offset-path: path('M0 130 C60 130 60 40 120 40');
+    animation: travel 3s linear 0.4s infinite;
+  }
+  .p5 {
+    offset-path: path('M0 130 C60 130 60 192 120 192');
+    animation: travel 3s linear 1.8s infinite;
+  }
+
+  @keyframes travel {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    10%,
+    90% {
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  .core {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    position: relative;
+  }
+
+  .core__inner {
+    width: 74px;
+    height: 74px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #171c25, #0d1015);
+    border: 1px solid var(--accent-line);
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 44px -8px rgba(200, 255, 77, 0.35);
+  }
+
+  .core__ring {
+    position: absolute;
+    top: -8px;
+    width: 90px;
+    height: 90px;
+    border-radius: 26px;
+    border: 1px dashed rgba(200, 255, 77, 0.4);
+    animation: spin 18s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .core__label {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+
+  .panel__foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.02);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .meter {
+    flex: 1;
+    max-width: 30%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .meter i {
+    display: block;
+    height: 100%;
+    width: 72%;
+    background: linear-gradient(90deg, var(--accent), rgba(200, 255, 77, 0.35));
+    border-radius: 4px;
+    animation: fill 3.5s var(--ease) infinite alternate;
+  }
+
+  @keyframes fill {
+    from {
+      width: 42%;
+    }
+    to {
+      width: 88%;
+    }
+  }
+
+  /* ---- Flotantes ---- */
+  .float {
+    position: absolute;
+    background: rgba(16, 19, 25, 0.94);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    animation: floaty 7s ease-in-out infinite;
+  }
+
+  @keyframes floaty {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-9px);
+    }
+  }
+
+  .float__label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+  }
+
+  .float__value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .float__value span {
+    font-size: 0.8rem;
+    color: var(--text-2);
+    font-weight: 400;
+    margin-left: 2px;
+  }
+
+  .float__spark {
+    width: 110px;
+    height: 30px;
+    margin-top: 0.2rem;
+  }
+
+  .float__spark path {
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: draw 2.6s var(--ease) 0.8s forwards;
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .float__note {
+    font-size: 0.66rem;
+    color: var(--text-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .float--metric {
+    top: -60px;
+    right: -18px;
+    min-width: 180px;
+  }
+
+  .float--flow {
+    bottom: -118px;
+    left: -26px;
+    animation-delay: 2.5s;
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block: 0.25rem;
+  }
+
+  .flow__node {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    color: var(--text-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .flow__node--acc {
+    border-color: var(--accent-line);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .flow__line {
+    width: 16px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), var(--accent));
+    position: relative;
+  }
+
+  .flow__line::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ---- Scroll indicator ---- */
+  .hero__scroll {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--text-3);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    transition: color 0.3s var(--ease);
+  }
+
+  .hero__scroll:hover {
+    color: var(--accent);
+  }
+
+  .hero__scroll-track {
+    width: 1px;
+    height: 46px;
+    background: var(--line-strong);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero__scroll-track i {
+    position: absolute;
+    top: -50%;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: var(--accent);
+    animation: scrollDown 2.2s var(--ease) infinite;
+  }
+
+  @keyframes scrollDown {
+    to {
+      top: 110%;
+    }
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 1080px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+    }
+
+    .hero__visual {
+      max-width: 620px;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .hero {
+      min-height: auto;
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .panel__body {
+      grid-template-columns: minmax(0, 1fr) 34px auto 34px minmax(0, 1fr);
+      padding: 1.1rem 0.7rem;
+      min-height: 250px;
+    }
+
+    .wires {
+      height: 200px;
+    }
+
+    .chip {
+      font-size: 0.68rem;
+      padding: 0.42rem 0.4rem;
+    }
+
+    .core__inner {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+    }
+
+    .core__inner svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .core__ring {
+      width: 70px;
+      height: 70px;
+      top: -7px;
+    }
+
+    .float--metric {
+      top: -46px;
+      right: -6px;
+      min-width: 150px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .float--flow {
+      bottom: -46px;
+      left: -6px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .float__value {
+      font-size: 1.3rem;
+    }
+
+    .float__spark {
+      width: 90px;
+      height: 24px;
+    }
+
+    .panel__foot .mono:last-child {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .float--flow {
+      display: none;
+    }
+
+    .hero__ctas .btn {
+      width: 100%;
+    }
+  }
+</style>

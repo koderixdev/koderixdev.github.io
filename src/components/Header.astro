@@ -1,0 +1,354 @@
+---
+import { site, nav, whatsappUrl } from '../config/site.js'
+---
+
+<header class="header" id="header">
+  <div class="header__inner container">
+    <a href="#inicio" class="logo" aria-label={`${site.name} — inicio`}>
+      <svg
+        class="logo__mark"
+        viewBox="0 0 32 32"
+        width="30"
+        height="30"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <rect width="32" height="32" rx="7" fill="#0e1116" stroke="rgba(255,255,255,.14)"></rect>
+        <path d="M9 7.5v17" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"></path>
+        <path
+          d="M21.5 7.5 13 16l8.5 8.5"
+          stroke="#f4f6f8"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"></path>
+        <circle cx="23.5" cy="16" r="2.4" fill="var(--accent)"></circle>
+      </svg>
+      <span class="logo__word">Koderix</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <ul class="nav__list">
+        {
+          nav.map((item) => (
+            <li>
+              <a class="nav__link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="btn btn--primary header__cta" href="#contacto">
+        Contanos qué necesitás
+      </a>
+      <button
+        class="burger"
+        id="burger"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="burger__bar"></span>
+        <span class="burger__bar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+{/* Fuera del header: backdrop-filter crea un bloque contenedor y encerraría el fixed del menú */}
+<div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Navegación móvil">
+      <ul class="mobile-menu__list">
+        {
+          nav.map((item, i) => (
+            <li style={`--i:${i}`}>
+              <a class="mobile-menu__link" href={item.href}>
+                <span class="mobile-menu__num">0{i + 1}</span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--primary btn--lg" href="#contacto" data-close-menu>
+        Contanos qué necesitás
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="mobile-menu__wa" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+        Escribinos por WhatsApp
+      </a>
+    </div>
+  </div>
+
+<style>
+  .header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: rgba(8, 9, 12, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.35s var(--ease),
+      background-color 0.35s var(--ease);
+  }
+
+  .header.is-scrolled {
+    border-bottom-color: var(--line);
+    background: rgba(8, 9, 12, 0.88);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    width: min(100% - var(--gutter) * 2, var(--container));
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+  }
+
+  .logo__word {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.18rem;
+    letter-spacing: -0.02em;
+  }
+
+  .nav__list {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+  }
+
+  .nav__link {
+    font-size: 0.92rem;
+    color: var(--text-2);
+    position: relative;
+    padding-block: 0.35rem;
+    transition: color 0.25s var(--ease);
+    white-space: nowrap;
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .nav__link:hover {
+    color: var(--text);
+  }
+
+  .nav__link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .header__cta {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  /* ---- Burger ---- */
+  .burger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .burger__bar {
+    position: absolute;
+    width: 18px;
+    height: 1.5px;
+    background: var(--text);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .burger__bar:first-child {
+    transform: translateY(-4px);
+  }
+
+  .burger__bar:last-child {
+    transform: translateY(4px);
+  }
+
+  .burger[aria-expanded='true'] .burger__bar:first-child {
+    transform: rotate(45deg);
+  }
+
+  .burger[aria-expanded='true'] .burger__bar:last-child {
+    transform: rotate(-45deg);
+  }
+
+  /* ---- Menú mobile ---- */
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    background: var(--bg);
+    z-index: 99;
+    padding: 2rem var(--gutter) 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    overflow-y: auto;
+    animation: menuIn 0.4s var(--ease);
+  }
+
+  .mobile-menu[hidden] {
+    display: none;
+  }
+
+  @keyframes menuIn {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+
+  .mobile-menu__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu__list li {
+    border-bottom: 1px solid var(--line);
+    animation: itemIn 0.5s var(--ease) backwards;
+    animation-delay: calc(var(--i) * 55ms + 80ms);
+  }
+
+  @keyframes itemIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    font-weight: 500;
+    padding-block: 1.05rem;
+    letter-spacing: -0.02em;
+  }
+
+  .mobile-menu__num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+
+  .mobile-menu__foot {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .mobile-menu__wa {
+    text-align: center;
+    color: var(--text-2);
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+  }
+
+  @media (max-width: 1080px) {
+    .nav,
+    .header__cta {
+      display: none;
+    }
+
+    .burger {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1081px) {
+    .mobile-menu {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .logo__word {
+      font-size: 1.05rem;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById('header')
+  const burger = document.getElementById('burger')
+  const menu = document.getElementById('mobile-menu')
+
+  // Estado scrolled
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 12)
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+
+  // Menú mobile
+  const setMenu = (open: boolean) => {
+    if (!burger || !menu) return
+    burger.setAttribute('aria-expanded', String(open))
+    burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
+    menu.hidden = !open
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
+
+  burger?.addEventListener('click', () => {
+    setMenu(burger.getAttribute('aria-expanded') !== 'true')
+  })
+
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)))
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false)
+  })
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1080) setMenu(false)
+  })
+</script>

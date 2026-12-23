@@ -1,0 +1,1284 @@
+---
+const services = [
+  {
+    id: 'presencia',
+    n: '01',
+    title: 'Presencia digital',
+    desc: 'Landing pages, sitios corporativos y tiendas online diseñados para convertir visitantes en clientes.',
+    visual: 'web',
+  },
+  {
+    id: 'gestion',
+    n: '02',
+    title: 'Sistemas de gestión',
+    desc: 'Plataformas personalizadas para administrar ventas, clientes, inventario, operaciones y equipos.',
+    visual: 'dashboard',
+  },
+  {
+    id: 'automatizacion',
+    n: '03',
+    title: 'Automatización',
+    desc: 'Eliminación de tareas repetitivas, automatización de flujos de trabajo y optimización de procesos.',
+    visual: 'flow',
+  },
+  {
+    id: 'integraciones',
+    n: '04',
+    title: 'Integraciones',
+    desc: 'Conectamos plataformas, aplicaciones y servicios para que toda la información trabaje en conjunto.',
+    visual: 'nodes',
+  },
+  {
+    id: 'ia',
+    n: '05',
+    title: 'Inteligencia artificial',
+    desc: 'Asistentes inteligentes, procesamiento de información y automatización de tareas mediante IA.',
+    visual: 'ai',
+  },
+  {
+    id: 'medida',
+    n: '06',
+    title: 'Software a medida',
+    desc: 'Desarrollo de herramientas y plataformas adaptadas a necesidades específicas de cada negocio.',
+    visual: 'custom',
+  },
+]
+---
+
+<section class="section services" id="soluciones">
+  <div class="container">
+    <header class="section-head services__head">
+      <div>
+        <p class="eyebrow" data-reveal>02 · Qué desarrollamos</p>
+        <h2 class="section-title" data-reveal style="--reveal-delay:.08s">
+          Una solución para cada necesidad.
+        </h2>
+      </div>
+      <p class="section-lead services__lead" data-reveal style="--reveal-delay:.16s">
+        No vendemos tecnología por tecnología. Elegimos la herramienta que mejor resuelve
+        tu problema y la construimos para que dure, renda y acompañe el crecimiento del
+        negocio.
+      </p>
+    </header>
+
+    <div class="services__grid">
+      <!-- Lista -->
+      <div class="services__list" role="tablist" aria-label="Categorías de soluciones">
+        {
+          services.map((s, i) => (
+            <button
+              class:list={['svc', i === 0 && 'is-active']}
+              role="tab"
+              id={`tab-${s.id}`}
+              aria-controls={`panel-${s.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-svc={s.id}
+              type="button"
+            >
+              <span class="svc__n">{s.n}</span>
+              <span class="svc__body">
+                <span class="svc__title">{s.title}</span>
+                <span class="svc__desc">{s.desc}</span>
+              </span>
+              <span class="svc__arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Panel visual -->
+      <div class="services__stage">
+        <div class="stage" aria-live="polite">
+          {
+            services.map((s, i) => (
+              <div
+                class:list={['stage__panel', i === 0 && 'is-active']}
+                role="tabpanel"
+                id={`panel-${s.id}`}
+                aria-labelledby={`tab-${s.id}`}
+                hidden={i !== 0}
+                data-panel={s.id}
+              >
+                <span class="stage__tag mono">{s.title.toLowerCase()}</span>
+
+                {s.visual === 'web' && (
+                  <div class="mock mock--web">
+                    <div class="mock__bar">
+                      <i />
+                      <i />
+                      <i />
+                      <span class="mock__url">tunegocio.com</span>
+                    </div>
+                    <div class="mock__screen">
+                      <div class="web-hero">
+                        <span class="web-badge" />
+                        <span class="web-h1" />
+                        <span class="web-h1 web-h1--short" />
+                        <div class="web-cta">
+                          <i class="web-btn web-btn--acc" />
+                          <i class="web-btn" />
+                        </div>
+                      </div>
+                      <div class="web-metrics">
+                        <div class="web-metric">
+                          <span class="web-metric__val">+48%</span>
+                          <span class="web-metric__lbl">consultas</span>
+                        </div>
+                        <div class="web-metric">
+                          <span class="web-metric__val">2.1x</span>
+                          <span class="web-metric__lbl">conversión</span>
+                        </div>
+                        <div class="web-metric">
+                          <span class="web-metric__val">0.9s</span>
+                          <span class="web-metric__lbl">carga</span>
+                        </div>
+                      </div>
+                      <div class="web-form">
+                        <span class="web-field" />
+                        <span class="web-field" />
+                        <span class="web-submit" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {s.visual === 'dashboard' && (
+                  <div class="mock mock--dash">
+                    <div class="mock__bar">
+                      <i />
+                      <i />
+                      <i />
+                      <span class="mock__url">panel · gestión</span>
+                    </div>
+                    <div class="mock__screen dash">
+                      <div class="dash__kpis">
+                        <div class="kpi">
+                          <span class="kpi__lbl">ventas hoy</span>
+                          <span class="kpi__val">142</span>
+                          <span class="kpi__trend">▲ 12%</span>
+                        </div>
+                        <div class="kpi">
+                          <span class="kpi__lbl">stock crítico</span>
+                          <span class="kpi__val">4</span>
+                          <span class="kpi__trend kpi__trend--warn">revisar</span>
+                        </div>
+                        <div class="kpi">
+                          <span class="kpi__lbl">pedidos</span>
+                          <span class="kpi__val">318</span>
+                          <span class="kpi__trend">▲ 6%</span>
+                        </div>
+                      </div>
+                      <div class="dash__chart">
+                        {
+                          [38, 55, 42, 70, 58, 84, 66, 92, 74, 88].map((h) => (
+                            <i style={`--h:${h}%`} />
+                          ))
+                        }
+                      </div>
+                      <div class="dash__rows">
+                        <span class="row-line" />
+                        <span class="row-line row-line--short" />
+                        <span class="row-line" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {s.visual === 'flow' && (
+                  <div class="mock mock--flow">
+                    <span class="stage__tag mono">flujo automatizado</span>
+                    <div class="flowdiagram">
+                      <div class="fd-col">
+                        <span class="fd-label">disparador</span>
+                        <div class="fd-node fd-node--dim">nuevo pedido</div>
+                      </div>
+                      <div class="fd-conn" aria-hidden="true">
+                        <span class="fd-line" />
+                        <span class="fd-dot" />
+                      </div>
+                      <div class="fd-col">
+                        <span class="fd-label">reglas</span>
+                        <div class="fd-node">validar stock</div>
+                        <div class="fd-node">calcular envío</div>
+                        <div class="fd-node">notificar equipo</div>
+                      </div>
+                      <div class="fd-conn" aria-hidden="true">
+                        <span class="fd-line" />
+                        <span class="fd-dot fd-dot--2" />
+                      </div>
+                      <div class="fd-col">
+                        <span class="fd-label">resultado</span>
+                        <div class="fd-node fd-node--acc">procesado sin intervención</div>
+                        <div class="fd-stat">
+                          <strong>−87%</strong>
+                          <span>tiempo manual</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {s.visual === 'nodes' && (
+                  <div class="mock mock--nodes">
+                    <span class="stage__tag mono">sistemas conectados</span>
+                    <div class="nodemap">
+                      <svg class="nodemap__wires" viewBox="0 0 400 240" aria-hidden="true">
+                        <path d="M200 120 L70 50" />
+                        <path d="M200 120 L330 50" />
+                        <path d="M200 120 L70 190" />
+                        <path d="M200 120 L330 190" />
+                        <path d="M200 120 L200 30" />
+                        <circle class="nm-packet nm-p1" r="3.5" />
+                        <circle class="nm-packet nm-p2" r="3.5" />
+                        <circle class="nm-packet nm-p3" r="3.5" />
+                      </svg>
+                      <span class="nm-node nm-node--c">sistema<br />central</span>
+                      <span class="nm-node" style="--x:17%;--y:20%">tienda online</span>
+                      <span class="nm-node" style="--x:83%;--y:20%">pagos</span>
+                      <span class="nm-node" style="--x:17%;--y:79%">stock</span>
+                      <span class="nm-node" style="--x:83%;--y:79%">clientes</span>
+                      <span class="nm-node" style="--x:50%;--y:8%">envíos</span>
+                    </div>
+                    <p class="nodemap__note">
+                      Un solo flujo de información, sin cargas repetidas.
+                    </p>
+                  </div>
+                )}
+
+                {s.visual === 'ai' && (
+                  <div class="mock mock--ai">
+                    <span class="stage__tag mono">asistente de negocio</span>
+                    <div class="chat">
+                      <div class="chat__msg chat__msg--user">
+                        ¿Cuánto se vendió de la línea roja este mes?
+                      </div>
+                      <div class="chat__msg chat__msg--bot">
+                        <span class="chat__typing"><i /><i /><i /></span>
+                        <span class="chat__answer">
+                          $4.2M en 128 operaciones. Un 18% más que el mes anterior.
+                        </span>
+                      </div>
+                      <div class="chat__actions">
+                        <span class="chat__pill">armar reporte</span>
+                        <span class="chat__pill">alertar desvío</span>
+                        <span class="chat__pill chat__pill--acc">enviar al equipo</span>
+                      </div>
+                    </div>
+                    <div class="ai-stats">
+                      <div class="ai-stat">
+                        <strong>24/7</strong>
+                        <span>disponible</span>
+                      </div>
+                      <div class="ai-stat">
+                        <strong>−60%</strong>
+                        <span>búsquedas manuales</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {s.visual === 'custom' && (
+                  <div class="mock mock--custom">
+                    <span class="stage__tag mono">herramienta a medida</span>
+                    <div class="blocks">
+                      <div class="blk blk--wide">
+                        <span class="blk__t">módulo principal</span>
+                        <span class="blk__l" />
+                        <span class="blk__l blk__l--short" />
+                      </div>
+                      <div class="blk blk--acc">
+                        <span class="blk__t">tu regla de negocio</span>
+                        <span class="blk__l" />
+                      </div>
+                      <div class="blk">
+                        <span class="blk__t">reportes</span>
+                        <span class="blk__l blk__l--short" />
+                      </div>
+                      <div class="blk">
+                        <span class="blk__t">roles y permisos</span>
+                        <span class="blk__l" />
+                      </div>
+                      <div class="blk blk--wide">
+                        <span class="blk__t">integraciones</span>
+                        <span class="blk__l" />
+                        <span class="blk__l blk__l--short" />
+                      </div>
+                    </div>
+                    <p class="nodemap__note">
+                      Se construye alrededor de cómo trabajás vos, no al revés.
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <p class="services__note" data-reveal>
+      ¿No ves lo tuyo acá? <a href="#contacto">Contanos qué necesitás</a> y lo analizamos
+      juntos.
+    </p>
+  </div>
+</section>
+
+<style>
+  .services__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .services__lead {
+    margin-top: 0;
+    padding-bottom: 0.4rem;
+  }
+
+  .services__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+  }
+
+  /* ============ Lista ============ */
+  .services__list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .svc {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(0.9rem, 2vw, 1.6rem);
+    align-items: start;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    padding: clamp(1.1rem, 2vw, 1.5rem) 0.4rem;
+    cursor: pointer;
+    position: relative;
+    transition: padding-left 0.4s var(--ease);
+  }
+
+  .svc::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: -1px;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .svc:hover,
+  .svc.is-active {
+    padding-left: 1.1rem;
+    background: linear-gradient(90deg, var(--accent-soft), transparent 70%);
+  }
+
+  .svc.is-active::before,
+  .svc:hover::before {
+    transform: scaleY(1);
+  }
+
+  .svc__n {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-3);
+    letter-spacing: 0.08em;
+    padding-top: 0.35rem;
+    transition: color 0.3s var(--ease);
+  }
+
+  .svc.is-active .svc__n,
+  .svc:hover .svc__n {
+    color: var(--accent);
+  }
+
+  .svc__title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.5vw, 1.32rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text-2);
+    transition: color 0.3s var(--ease);
+  }
+
+  .svc.is-active .svc__title,
+  .svc:hover .svc__title {
+    color: var(--text);
+  }
+
+  .svc__desc {
+    display: block;
+    color: var(--text-3);
+    font-size: 0.9rem;
+    line-height: 1.55;
+    margin-top: 0.4rem;
+    max-width: 48ch;
+    transition: color 0.3s var(--ease);
+  }
+
+  .svc.is-active .svc__desc {
+    color: var(--text-2);
+  }
+
+  .svc__arrow {
+    font-size: 1rem;
+    color: var(--text-3);
+    padding-top: 0.3rem;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition:
+      all 0.35s var(--ease);
+    color: var(--accent);
+  }
+
+  .svc.is-active .svc__arrow,
+  .svc:hover .svc__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============ Stage ============ */
+  .services__stage {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+
+  .stage {
+    position: relative;
+    background: linear-gradient(165deg, rgba(21, 25, 34, 0.7), rgba(11, 14, 19, 0.9));
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    padding: clamp(1.2rem, 2vw, 1.7rem);
+    min-height: 470px;
+    box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+  }
+
+  .stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity: 0.35;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse at 70% 20%, #000, transparent 75%);
+  }
+
+  .stage__panel {
+    position: relative;
+    animation: panelIn 0.5s var(--ease);
+  }
+
+  .stage__panel[hidden] {
+    display: none;
+  }
+
+  @keyframes panelIn {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  .stage__tag {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    border-radius: 100px;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+
+  /* ---- Mock base ---- */
+  .mock {
+    position: relative;
+  }
+
+  .mock__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    padding: 0.55rem 0.75rem;
+  }
+
+  .mock__bar i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .mock__url {
+    margin-left: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-3);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.15rem 0.6rem;
+    border-radius: 4px;
+    flex: 1;
+  }
+
+  .mock__screen {
+    border: 1px solid var(--line);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: rgba(8, 9, 12, 0.75);
+    padding: clamp(0.9rem, 2vw, 1.3rem);
+  }
+
+  /* ---- Web mock ---- */
+  .web-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .web-badge {
+    width: 74px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--accent);
+    opacity: 0.85;
+  }
+
+  .web-h1 {
+    display: block;
+    height: 13px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.85);
+    width: 88%;
+  }
+
+  .web-h1--short {
+    width: 56%;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .web-cta {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+  }
+
+  .web-btn {
+    display: block;
+    width: 92px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid var(--line-strong);
+  }
+
+  .web-btn--acc {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 24px -6px rgba(200, 255, 77, 0.6);
+  }
+
+  .web-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    margin-block: 1rem;
+  }
+
+  .web-metric {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .web-metric__val {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .web-metric__lbl {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  .web-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .web-field {
+    height: 24px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .web-submit {
+    height: 28px;
+    width: 110px;
+    border-radius: 6px;
+    background: var(--accent);
+    align-self: flex-start;
+  }
+
+  /* ---- Dashboard mock ---- */
+  .dash__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .kpi {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .kpi__lbl {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  .kpi__val {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .kpi__trend {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--ok);
+  }
+
+  .kpi__trend--warn {
+    color: #ffb454;
+  }
+
+  .dash__chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 120px;
+    margin-block: 1.1rem;
+    padding: 0.7rem;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .dash__chart i {
+    flex: 1;
+    height: var(--h);
+    background: linear-gradient(180deg, var(--accent), rgba(200, 255, 77, 0.15));
+    border-radius: 3px 3px 0 0;
+    transform-origin: bottom;
+    animation: barGrow 0.9s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 1ms);
+  }
+
+  @keyframes barGrow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  .dash__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .row-line {
+    height: 9px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    width: 100%;
+  }
+
+  .row-line--short {
+    width: 62%;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  /* ---- Flow mock ---- */
+  .flowdiagram {
+    display: grid;
+    grid-template-columns: 1fr auto 1.15fr auto 1.15fr;
+    gap: 0.5rem;
+    align-items: center;
+    background: rgba(8, 9, 12, 0.7);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: clamp(0.9rem, 2vw, 1.3rem);
+  }
+
+  .fd-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .fd-label {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-3);
+  }
+
+  .fd-node {
+    font-size: 0.78rem;
+    padding: 0.55rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-2);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .fd-node--dim {
+    color: var(--text-3);
+    border-style: dashed;
+  }
+
+  .fd-node--acc {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .fd-conn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .fd-line {
+    width: 1px;
+    flex: 1;
+    min-height: 30px;
+    background: repeating-linear-gradient(
+      180deg,
+      var(--accent-line) 0 4px,
+      transparent 4px 9px
+    );
+  }
+
+  .fd-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: fdPulse 2s ease-in-out infinite;
+  }
+
+  .fd-dot--2 {
+    animation-delay: 0.7s;
+  }
+
+  @keyframes fdPulse {
+    50% {
+      transform: scale(1.7);
+      opacity: 0.4;
+    }
+  }
+
+  .fd-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--line);
+  }
+
+  .fd-stat strong {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--accent);
+    letter-spacing: -0.03em;
+  }
+
+  .fd-stat span {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  /* ---- Nodes mock ---- */
+  .nodemap {
+    position: relative;
+    height: 260px;
+    background: rgba(8, 9, 12, 0.7);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  .nodemap__wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nodemap__wires path {
+    fill: none;
+    stroke: var(--accent-line);
+    stroke-width: 1;
+    stroke-dasharray: 3 6;
+    animation: dash 4s linear infinite;
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -40;
+    }
+  }
+
+  .nm-packet {
+    fill: var(--accent);
+  }
+
+  .nm-p1 {
+    offset-path: path('M200 120 L70 50');
+    animation: nmTravel 3s linear infinite;
+  }
+  .nm-p2 {
+    offset-path: path('M200 120 L330 190');
+    animation: nmTravel 3.4s linear 1s infinite;
+  }
+  .nm-p3 {
+    offset-path: path('M200 120 L200 30');
+    animation: nmTravel 2.8s linear 0.5s infinite;
+  }
+
+  @keyframes nmTravel {
+    0% {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    15%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  .nm-node {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    background: rgba(16, 19, 25, 0.95);
+    color: var(--text-2);
+    text-align: center;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .nm-node--c {
+    left: 50%;
+    top: 50%;
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+    box-shadow: 0 0 34px -8px rgba(200, 255, 77, 0.55);
+    white-space: normal;
+    width: 92px;
+  }
+
+  .nodemap__note {
+    font-size: 0.82rem;
+    color: var(--text-3);
+    margin-top: 0.85rem;
+    text-align: center;
+  }
+
+  /* ---- AI mock ---- */
+  .chat {
+    background: rgba(8, 9, 12, 0.7);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: clamp(0.9rem, 2vw, 1.2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .chat__msg {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    max-width: 88%;
+  }
+
+  .chat__msg--user {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    border-bottom-right-radius: 3px;
+  }
+
+  .chat__msg--bot {
+    align-self: flex-start;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    color: var(--text);
+    border-bottom-left-radius: 3px;
+  }
+
+  .chat__typing {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .chat__typing i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: typing 1.2s ease-in-out infinite;
+  }
+
+  .chat__typing i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .chat__typing i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  @keyframes typing {
+    50% {
+      transform: translateY(-4px);
+      opacity: 0.5;
+    }
+  }
+
+  .chat__answer {
+    display: none;
+  }
+
+  .chat__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.2rem;
+  }
+
+  .chat__pill {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 100px;
+    color: var(--text-3);
+  }
+
+  .chat__pill--acc {
+    border-color: var(--accent-line);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .ai-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+
+  .ai-stat {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.6rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-stat strong {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .ai-stat span {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  /* ---- Custom mock ---- */
+  .blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    background: rgba(8, 9, 12, 0.7);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: clamp(0.9rem, 2vw, 1.2rem);
+  }
+
+  .blk {
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition:
+      transform 0.35s var(--ease),
+      border-color 0.35s var(--ease);
+  }
+
+  .blk:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-line);
+  }
+
+  .blk--wide {
+    grid-column: span 2;
+  }
+
+  .blk--acc {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .blk__t {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-2);
+  }
+
+  .blk--acc .blk__t {
+    color: var(--accent);
+  }
+
+  .blk__l {
+    display: block;
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.14);
+    width: 100%;
+  }
+
+  .blk__l--short {
+    width: 55%;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* ---- Nota ---- */
+  .services__note {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    text-align: center;
+    color: var(--text-3);
+    font-size: 0.95rem;
+  }
+
+  .services__note a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--accent-line);
+    transition: text-decoration-color 0.3s var(--ease);
+  }
+
+  .services__note a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 980px) {
+    .services__head {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .services__stage {
+      position: static;
+      order: -1;
+    }
+
+    .stage {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .svc {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .svc__arrow {
+      display: none;
+    }
+
+    .svc:hover,
+    .svc.is-active {
+      padding-left: 0.8rem;
+    }
+
+    .dash__kpis,
+    .web-metrics {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .dash__kpis .kpi:last-child,
+    .web-metrics .web-metric:last-child {
+      display: none;
+    }
+
+    .flowdiagram {
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+
+    .fd-conn {
+      flex-direction: row;
+      align-self: auto;
+      height: auto;
+    }
+
+    .fd-line {
+      width: auto;
+      flex: 1;
+      height: 1px;
+      min-height: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent-line) 0 4px,
+        transparent 4px 9px
+      );
+    }
+
+    .nodemap {
+      height: 230px;
+    }
+
+    .nm-node {
+      font-size: 0.55rem;
+      padding: 0.35rem 0.45rem;
+    }
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-svc]')
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]')
+
+  const activate = (id: string) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.svc === id
+      t.classList.toggle('is-active', on)
+      t.setAttribute('aria-selected', String(on))
+      t.tabIndex = on ? 0 : -1
+    })
+    panels.forEach((p) => {
+      const on = p.dataset.panel === id
+      p.classList.toggle('is-active', on)
+      p.hidden = !on
+    })
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activate(tab.dataset.svc!))
+
+    tab.addEventListener('keydown', (e) => {
+      const keys = ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End']
+      if (!keys.includes(e.key)) return
+      e.preventDefault()
+
+      let next = i
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % tabs.length
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length
+      if (e.key === 'Home') next = 0
+      if (e.key === 'End') next = tabs.length - 1
+
+      const target = tabs[next]!
+      activate(target.dataset.svc!)
+      target.focus()
+    })
+  })
+
+  // Primer tab inicial con tabIndex correcto
+  activate('presencia')
+</script>

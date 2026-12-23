@@ -1,0 +1,12 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+.astro/
+
+# Editor / sistema
+.DS_Store
+*.log
+.env
+.env.*

@@ -1,0 +1,195 @@
+---
+import { whatsappUrl } from '../config/site.js'
+---
+
+<section class="cta" id="cta">
+  <div class="cta__grid" aria-hidden="true"></div>
+  <div class="cta__glow" aria-hidden="true"></div>
+
+  <div class="container cta__inner">
+    <p class="cta__eyebrow mono" data-reveal>06 · El próximo paso</p>
+
+    <h2 class="cta__title" data-reveal style="--reveal-delay:.08s">
+      El próximo paso de tu negocio<br />
+      <span class="cta__title-accent">puede ser tecnológico.</span>
+    </h2>
+
+    <p class="cta__sub" data-reveal style="--reveal-delay:.16s">
+      Contanos qué necesitás resolver. Analizamos tu situación y encontramos la mejor
+      manera de llevarlo a cabo.
+    </p>
+
+    <div class="cta__actions" data-reveal style="--reveal-delay:.24s">
+      <a class="btn btn--dark btn--lg" href="#contacto">
+        Empezar un proyecto
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a
+        class="btn btn--outline-dark btn--lg"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Escribir por WhatsApp
+      </a>
+    </div>
+
+    <ul class="cta__points" data-reveal style="--reveal-delay:.32s">
+      <li><span aria-hidden="true">01</span>Respuesta a tu consulta</li>
+      <li><span aria-hidden="true">02</span>Análisis de tu situación</li>
+      <li><span aria-hidden="true">03</span>Propuesta con alcance y tiempos</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cta {
+    position: relative;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .cta__grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(10, 11, 13, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 11, 13, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 100% at 50% 50%, #000 30%, transparent 80%);
+  }
+
+  .cta__glow {
+    position: absolute;
+    z-index: -1;
+    width: 620px;
+    height: 620px;
+    right: -160px;
+    top: -220px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 65%);
+    filter: blur(30px);
+    opacity: 0.6;
+  }
+
+  .cta__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .cta__eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(10, 11, 13, 0.62);
+    border: 1px solid rgba(10, 11, 13, 0.25);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+  }
+
+  .cta__title {
+    font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.03;
+    max-width: 18ch;
+  }
+
+  .cta__title-accent {
+    color: #fff;
+    text-shadow: 0 2px 30px rgba(255, 255, 255, 0.35);
+  }
+
+  .cta__sub {
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    max-width: 52ch;
+    color: rgba(10, 11, 13, 0.78);
+    line-height: 1.6;
+  }
+
+  .cta__actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 0.6rem;
+  }
+
+  :global(.btn--dark) {
+    --btn-bg: var(--accent-ink);
+    --btn-fg: var(--accent);
+    --btn-bd: var(--accent-ink);
+    font-weight: 600;
+    box-shadow: 0 14px 40px -18px rgba(10, 11, 13, 0.8);
+  }
+
+  :global(.btn--dark:hover) {
+    --btn-bg: #1a1d24;
+  }
+
+  :global(.btn--outline-dark) {
+    --btn-bg: transparent;
+    --btn-fg: var(--accent-ink);
+    --btn-bd: rgba(10, 11, 13, 0.4);
+  }
+
+  :global(.btn--outline-dark:hover) {
+    --btn-bd: var(--accent-ink);
+    background: rgba(10, 11, 13, 0.08);
+  }
+
+  .cta__points {
+    display: flex;
+    gap: clamp(1rem, 4vw, 3rem);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1.6rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid rgba(10, 11, 13, 0.18);
+    width: min(100%, 780px);
+  }
+
+  .cta__points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(10, 11, 13, 0.72);
+  }
+
+  .cta__points span {
+    font-weight: 700;
+    color: var(--accent-ink);
+    background: rgba(10, 11, 13, 0.12);
+    border-radius: 5px;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.62rem;
+  }
+
+  @media (max-width: 560px) {
+    .cta__actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .cta__actions .btn {
+      width: 100%;
+    }
+
+    .cta__points {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+    }
+  }
+</style>

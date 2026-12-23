@@ -1,0 +1,1641 @@
+---
+const cases = [
+  {
+    id: 'comercio',
+    label: 'Comercio y retail',
+    title: 'Tu stock y tus ventas, en un solo lugar.',
+    intro:
+      'Un sistema que unifica lo que vendés en el local, online y entre sucursales, sin cargar la misma información dos veces.',
+    items: [
+      'Sistema de gestión de stock y ventas',
+      'Sincronización de inventario entre sucursales y tienda online',
+      'Automatización de pedidos',
+      'Panel de control de operaciones',
+      'Sistema de seguimiento de clientes',
+    ],
+    visual: 'retail',
+  },
+  {
+    id: 'gastronomia',
+    label: 'Restaurantes y gastronomía',
+    title: 'La operación del día, bajo control.',
+    intro:
+      'Reservas, pedidos y delivery funcionando como un solo flujo, para que el equipo se ocupe de cocinar y atender, no de perseguir información.',
+    items: [
+      'Sistema de reservas',
+      'Menús digitales',
+      'Gestión de pedidos',
+      'Integración con plataformas de delivery',
+      'Automatización de atención al cliente',
+    ],
+    visual: 'restaurant',
+  },
+  {
+    id: 'empresas',
+    label: 'Empresas y operaciones',
+    title: 'Visibilidad total sobre lo que pasa.',
+    intro:
+      'Paneles y sistemas internos que reúnen reportes, tareas y equipos en un solo lugar, con información actualizada sin esfuerzo manual.',
+    items: [
+      'Paneles de gestión empresarial',
+      'Sistemas internos para empleados',
+      'Automatización de reportes',
+      'Integración de herramientas administrativas',
+      'Seguimiento de operaciones y proyectos',
+    ],
+    visual: 'company',
+  },
+  {
+    id: 'marketing',
+    label: 'Marketing y ventas',
+    title: 'Cada lead, en el momento correcto.',
+    intro:
+      'Automatizamos la captación y el seguimiento para que ningún potencial cliente se quede sin respuesta mientras tu equipo avanza con otros.',
+    items: [
+      'Automatización de captación de leads',
+      'Gestión de potenciales clientes',
+      'Integración con CRM',
+      'Automatización de campañas y seguimiento',
+      'Landing pages orientadas a conversión',
+    ],
+    visual: 'marketing',
+  },
+  {
+    id: 'personalizado',
+    label: 'Soluciones personalizadas',
+    title: 'Si no existe, lo construimos.',
+    intro:
+      'Aplicaciones y plataformas diseñadas alrededor de tu operación: la herramienta se adapta a cómo trabajás, no al revés.',
+    items: [
+      'Aplicaciones web',
+      'Marketplaces',
+      'Plataformas SaaS',
+      'Portales para clientes',
+      'Sistemas de reservas',
+      'Herramientas específicas para cada industria',
+    ],
+    visual: 'custom',
+  },
+]
+---
+
+<section class="section section--alt examples" id="ejemplos">
+  <div class="container">
+    <header class="section-head examples__head">
+      <div>
+        <p class="eyebrow" data-reveal>03 · Ejemplos de soluciones</p>
+        <h2 class="section-title" data-reveal style="--reveal-delay:.08s">
+          Imaginá esto funcionando en tu negocio.
+        </h2>
+      </div>
+      <p class="section-lead examples__lead" data-reveal style="--reveal-delay:.16s">
+        Posibilidades reales de desarrollo, presentadas como lo que son: ideas concretas
+        de lo que podríamos construir para vos. Cada solución se diseña según el
+        problema, no según un catálogo.
+      </p>
+    </header>
+
+    <div class="cases">
+      {
+        cases.map((c, i) => (
+          <article class="case" data-reveal id={`ejemplo-${c.id}`}>
+            <div class="case__info">
+              <span class="case__num mono">0{i + 1}</span>
+              <span class="case__label">{c.label}</span>
+              <h3 class="case__title">{c.title}</h3>
+              <p class="case__intro">{c.intro}</p>
+              <ul class="case__items">
+                {c.items.map((it) => (
+                  <li>
+                    <span class="case__bullet" aria-hidden="true" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="case__visual" aria-hidden="true">
+              {c.visual === 'retail' && (
+                <div class="cv cv--retail">
+                  <div class="cv__bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span class="cv__bar-title">panel de operaciones</span>
+                  </div>
+                  <div class="cv__body">
+                    <div class="retail__top">
+                      <div className="retail__kpi">
+                        <span class="cv__kpi-l">ventas del día</span>
+                        <span class="cv__kpi-v">$3.480.900</span>
+                        <span class="cv__kpi-t">▲ 14%</span>
+                      </div>
+                      <div className="retail__kpi">
+                        <span class="cv__kpi-l">pedidos</span>
+                        <span class="cv__kpi-v">86</span>
+                        <span class="cv__kpi-t">▲ 9%</span>
+                      </div>
+                      <div className="retail__kpi retail__kpi--alert">
+                        <span class="cv__kpi-l">stock bajo</span>
+                        <span class="cv__kpi-v">7</span>
+                        <span class="cv__kpi-t cv__kpi-t--warn">reponer</span>
+                      </div>
+                    </div>
+
+                    <div class="retail__sync">
+                      <span class="cv__tag">sincronización de inventario</span>
+                      <div class="sync">
+                        <div class="sync__side">
+                          <span class="sync__name">sucursal centro</span>
+                          <span class="sync__bar"><i style="width:78%" /></span>
+                          <span class="sync__val">312 u.</span>
+                        </div>
+                        <div class="sync__hub">
+                          <span class="sync__pulse" />
+                          en vivo
+                        </div>
+                        <div class="sync__side">
+                          <span class="sync__name">tienda online</span>
+                          <span class="sync__bar"><i style="width:78%" /></span>
+                          <span class="sync__val">312 u.</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="retail__table">
+                      <div class="trow trow--head">
+                        <span>producto</span>
+                        <span>stock</span>
+                        <span>estado</span>
+                      </div>
+                      <div class="trow">
+                        <span>Remera básica — negra</span>
+                        <span>148</span>
+                        <span class="tstat tstat--ok">disponible</span>
+                      </div>
+                      <div class="trow">
+                        <span>Zapatilla runner — 41</span>
+                        <span>12</span>
+                        <span class="tstat tstat--warn">stock bajo</span>
+                      </div>
+                      <div class="trow">
+                        <span>Café tostado 1kg</span>
+                        <span>64</span>
+                        <span class="tstat tstat--ok">disponible</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {c.visual === 'restaurant' && (
+                <div class="cv cv--resto">
+                  <div class="cv__bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span class="cv__bar-title">reservas · pedidos · delivery</span>
+                  </div>
+                  <div class="cv__body">
+                    <div class="resto__cols">
+                      <div class="resto__block">
+                        <span class="cv__tag">reservas de hoy</span>
+                        <div class="resv">
+                          <span class="resv__h">20:00</span>
+                          <span class="resv__info">
+                            <b>Mesa 4 · 4 pers.</b>
+                            <small>confirmada</small>
+                          </span>
+                          <span class="resv__dot resv__dot--ok" />
+                        </div>
+                        <div class="resv">
+                          <span class="resv__h">20:30</span>
+                          <span class="resv__info">
+                            <b>Mesa 9 · 2 pers.</b>
+                            <small>pendiente</small>
+                          </span>
+                          <span class="resv__dot resv__dot--wait" />
+                        </div>
+                        <div class="resv">
+                          <span class="resv__h">21:15</span>
+                          <span class="resv__info">
+                            <b>Mesa 2 · 6 pers.</b>
+                            <small>confirmada</small>
+                          </span>
+                          <span class="resv__dot resv__dot--ok" />
+                        </div>
+                        <div class="resv resv--auto">
+                          <span class="resv__h">auto</span>
+                          <span class="resv__info">
+                            <b>Confirmación por mensaje</b>
+                            <small>sin intervención</small>
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="resto__block">
+                        <span class="cv__tag">pedidos en curso</span>
+                        <div class="order">
+                          <span class="order__id">#1042</span>
+                          <span class="order__bar"><i style="width:65%" /></span>
+                          <span class="order__s">en cocina</span>
+                        </div>
+                        <div class="order">
+                          <span class="order__id">#1043</span>
+                          <span class="order__bar"><i style="width:30%" /></span>
+                          <span class="order__s">en preparación</span>
+                        </div>
+                        <div class="order">
+                          <span class="order__id">#1044</span>
+                          <span class="order__bar"><i style="width:92%" /></span>
+                          <span class="order__s order__s--ok">listo · envío</span>
+                        </div>
+                        <div class="delivery">
+                          <span class="delivery__ch">delivery</span>
+                          <span class="delivery__ch">mostrador</span>
+                          <span class="delivery__ch delivery__ch--acc">reserva</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="menu">
+                      <span class="cv__tag">menú digital</span>
+                      <div class="menu__grid">
+                        <div class="menu__item">
+                          <span class="menu__n">Entrada</span>
+                          <span class="menu__p">$8.500</span>
+                        </div>
+                        <div class="menu__item menu__item--acc">
+                          <span class="menu__n">Principales</span>
+                          <span class="menu__p">$14.200</span>
+                        </div>
+                        <div class="menu__item">
+                          <span class="menu__n">Postres</span>
+                          <span class="menu__p">$6.900</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {c.visual === 'company' && (
+                <div class="cv cv--company">
+                  <div class="cv__bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span class="cv__bar-title">gestión empresarial</span>
+                  </div>
+                  <div class="cv__body">
+                    <div class="comp__kpis">
+                      <div class="comp__kpi">
+                        <span class="cv__kpi-l">proyectos activos</span>
+                        <span class="cv__kpi-v">18</span>
+                      </div>
+                      <div class="comp__kpi">
+                        <span class="cv__kpi-l">reportes automáticos</span>
+                        <span class="cv__kpi-v">34<span class="cv__kpi-u">/mes</span></span>
+                      </div>
+                      <div class="comp__kpi comp__kpi--acc">
+                        <span class="cv__kpi-l">horas liberadas</span>
+                        <span class="cv__kpi-v">126<span class="cv__kpi-u">/mes</span></span>
+                      </div>
+                    </div>
+
+                    <div class="comp__kanban">
+                      <div class="kcol">
+                        <span class="kcol__h">pendiente</span>
+                        <div class="kcard">
+                          <span class="kcard__t">Cierre mensual</span>
+                          <span class="kcard__m">finanzas</span>
+                        </div>
+                        <div class="kcard">
+                          <span class="kcard__t">Alta de proveedor</span>
+                          <span class="kcard__m">compras</span>
+                        </div>
+                      </div>
+                      <div class="kcol">
+                        <span class="kcol__h">en proceso</span>
+                        <div class="kcard kcard--acc">
+                          <span class="kcard__t">Reporte de operaciones</span>
+                          <span class="kcard__m">automático</span>
+                          <span class="kcard__prog"><i style="width:70%" /></span>
+                        </div>
+                        <div class="kcard">
+                          <span class="kcard__t">Onboarding equipo</span>
+                          <span class="kcard__m">rrhh</span>
+                          <span class="kcard__prog"><i style="width:40%" /></span>
+                        </div>
+                      </div>
+                      <div class="kcol">
+                        <span class="kcol__h">completado</span>
+                        <div class="kcard kcard--done">
+                          <span class="kcard__t">Integración contable</span>
+                          <span class="kcard__m">sincronizado</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="comp__auto">
+                      <span class="comp__auto-line">
+                        <b>cada viernes 18:00</b> · consolidar ventas → generar reporte →
+                        enviar a dirección
+                      </span>
+                      <span class="comp__auto-badge">automático</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {c.visual === 'marketing' && (
+                <div class="cv cv--mkt">
+                  <div class="cv__bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span class="cv__bar-title">captación y seguimiento</span>
+                  </div>
+                  <div class="cv__body">
+                    <div class="mkt__funnel">
+                      <div class="fun">
+                        <span class="fun__stage">visitantes</span>
+                        <span class="fun__bar"><i style="width:100%" /></span>
+                        <span class="fun__n">2.840</span>
+                      </div>
+                      <div class="fun">
+                        <span class="fun__stage">leads</span>
+                        <span class="fun__bar"><i style="width:54%" /></span>
+                        <span class="fun__n">1.536</span>
+                      </div>
+                      <div class="fun">
+                        <span class="fun__stage">calificados</span>
+                        <span class="fun__bar"><i style="width:31%" /></span>
+                        <span class="fun__n">882</span>
+                      </div>
+                      <div class="fun fun--acc">
+                        <span class="fun__stage">clientes</span>
+                        <span class="fun__bar"><i style="width:12%" /></span>
+                        <span class="fun__n">341</span>
+                      </div>
+                    </div>
+
+                    <div class="mkt__pipe">
+                      <span class="cv__tag">seguimiento automático</span>
+                      <div class="pipe">
+                        <div class="pipe__step">
+                          <span class="pipe__n">1</span>
+                          <span class="pipe__t">lead entra</span>
+                        </div>
+                        <span class="pipe__arr" aria-hidden="true" />
+                        <div class="pipe__step pipe__step--acc">
+                          <span class="pipe__n">2</span>
+                          <span class="pipe__t">respuesta inmediata</span>
+                        </div>
+                        <span class="pipe__arr" aria-hidden="true" />
+                        <div class="pipe__step">
+                          <span class="pipe__n">3</span>
+                          <span class="pipe__t">seguimiento en 48 h</span>
+                        </div>
+                        <span class="pipe__arr" aria-hidden="true" />
+                        <div class="pipe__step">
+                          <span class="pipe__n">4</span>
+                          <span class="pipe__t">asignado al equipo</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mkt__landing">
+                      <div class="mkt__landing-preview">
+                        <span class="ml-line ml-line--h" />
+                        <span class="ml-line" />
+                        <span class="ml-line ml-line--short" />
+                        <span class="ml-cta" />
+                      </div>
+                      <div class="mkt__landing-data">
+                        <span class="cv__kpi-l">landing orientada a conversión</span>
+                        <span class="cv__kpi-v">8,4%<span class="cv__kpi-u"> conversión</span></span>
+                        <span class="mkt__spark">
+                          <svg viewBox="0 0 100 28" preserveAspectRatio="none">
+                            <path
+                              d="M0 24 L16 20 L32 22 L48 14 L64 15 L80 7 L100 3"
+                              fill="none"
+                              stroke="var(--accent)"
+                              stroke-width="2"
+                            />
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {c.visual === 'custom' && (
+                <div class="cv cv--custom">
+                  <div class="cv__bar">
+                    <i />
+                    <i />
+                    <i />
+                    <span class="cv__bar-title">plataforma a medida</span>
+                  </div>
+                  <div class="cv__body">
+                    <div class="cust__layout">
+                      <aside class="cust__side">
+                        <span class="cust__logo" />
+                        <span class="cust__nav cust__nav--on" />
+                        <span class="cust__nav" />
+                        <span class="cust__nav" />
+                        <span class="cust__nav cust__nav--short" />
+                      </aside>
+                      <div class="cust__main">
+                        <div class="cust__head">
+                          <span class="cust__title" />
+                          <span class="cust__btn" />
+                        </div>
+                        <div class="cust__cards">
+                          <div class="cust__card cust__card--acc">
+                            <span class="cust__card-t">portal de clientes</span>
+                            <span class="cust__card-v">acceso propio</span>
+                          </div>
+                          <div class="cust__card">
+                            <span class="cust__card-t">marketplace</span>
+                            <span class="cust__card-v">compra y venta</span>
+                          </div>
+                          <div class="cust__card">
+                            <span class="cust__card-t">suscripciones</span>
+                            <span class="cust__card-v">planes y cobros</span>
+                          </div>
+                          <div class="cust__card">
+                            <span class="cust__card-t">reportes</span>
+                            <span class="cust__card-v">a medida</span>
+                          </div>
+                        </div>
+                        <div class="cust__chart">
+                          <span class="cust__chart-h" />
+                          <div class="cust__bars">
+                            {[46, 68, 55, 82, 62, 94, 76].map((h) => (
+                              <i style={`--h:${h}%`} />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="cust__foot">
+                      <span class="cust__foot-chip">roles y permisos</span>
+                      <span class="cust__foot-chip">multi-sucursal</span>
+                      <span class="cust__foot-chip cust__foot-chip--acc">escalable</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="examples__cta" data-reveal>
+      <p>¿Reconocés tu negocio en alguno de estos ejemplos?</p>
+      <a class="btn btn--primary btn--lg" href="#contacto">
+        Contanos qué necesitás
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .examples__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .examples__lead {
+    margin-top: 0;
+    padding-bottom: 0.4rem;
+  }
+
+  /* ============ Casos ============ */
+  .cases {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .case:nth-child(even) .case__info {
+    order: 2;
+  }
+
+  .case__num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.14em;
+  }
+
+  .case__label {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 0.35rem 0.8rem;
+  }
+
+  .case__title {
+    font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+    margin-top: 1.2rem;
+    letter-spacing: -0.03em;
+    max-width: 17ch;
+  }
+
+  .case__intro {
+    color: var(--text-2);
+    margin-top: 1rem;
+    max-width: 46ch;
+    font-size: 0.98rem;
+  }
+
+  .case__items {
+    margin-top: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.4rem;
+  }
+
+  .case__items li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.94rem;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+
+  .case__bullet {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    margin-top: 0.42em;
+    opacity: 0.85;
+  }
+
+  /* ============ Visual / mockups ============ */
+  .case__visual {
+    position: relative;
+  }
+
+  .cv {
+    background: linear-gradient(170deg, rgba(21, 25, 34, 0.9), rgba(11, 14, 19, 0.95));
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 44px 90px -50px rgba(0, 0, 0, 0.95);
+    transition: transform 0.5s var(--ease), border-color 0.5s var(--ease);
+  }
+
+  .case:hover .cv {
+    transform: translateY(-6px);
+    border-color: rgba(200, 255, 77, 0.28);
+  }
+
+  .cv__bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .cv__bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .cv__bar-title {
+    margin-left: 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-3);
+  }
+
+  .cv__body {
+    padding: clamp(0.9rem, 2vw, 1.4rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .cv__tag {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .cv__kpi-l {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  .cv__kpi-v {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .cv__kpi-u {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--text-3);
+    margin-left: 3px;
+  }
+
+  .cv__kpi-t {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--ok);
+  }
+
+  .cv__kpi-t--warn {
+    color: #ffb454;
+  }
+
+  /* ---- Retail ---- */
+  .retail__top {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .retail__kpi {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    padding: 0.7rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .retail__kpi--alert {
+    border-color: rgba(255, 180, 84, 0.4);
+    background: rgba(255, 180, 84, 0.07);
+  }
+
+  .retail__sync {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 0.85rem;
+  }
+
+  .sync {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.7rem;
+    align-items: center;
+  }
+
+  .sync__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .sync__name {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-2);
+  }
+
+  .sync__bar {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .sync__bar i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    animation: syncFill 3s var(--ease) infinite alternate;
+  }
+
+  @keyframes syncFill {
+    from {
+      width: 55% !important;
+    }
+  }
+
+  .sync__val {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-3);
+  }
+
+  .sync__hub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    border-radius: 100px;
+    padding: 0.4rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .sync__pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+      transform: scale(0.75);
+    }
+  }
+
+  .retail__table {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+
+  .trow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.78rem;
+    color: var(--text-2);
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+
+  .trow:last-child {
+    border-bottom: none;
+  }
+
+  .trow--head {
+    background: rgba(255, 255, 255, 0.04);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-3);
+  }
+
+  .tstat {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+
+  .tstat--ok {
+    color: var(--ok);
+    border-color: rgba(126, 242, 168, 0.35);
+    background: rgba(126, 242, 168, 0.08);
+  }
+
+  .tstat--warn {
+    color: #ffb454;
+    border-color: rgba(255, 180, 84, 0.4);
+    background: rgba(255, 180, 84, 0.08);
+  }
+
+  /* ---- Resto ---- */
+  .resto__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .resto__block {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .resv {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.55rem;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 0.45rem 0.55rem;
+    background: rgba(8, 9, 12, 0.5);
+  }
+
+  .resv--auto {
+    border-style: dashed;
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .resv__h {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--accent);
+  }
+
+  .resv__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .resv__info b {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .resv__info small {
+    font-size: 0.6rem;
+    color: var(--text-3);
+  }
+
+  .resv__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .resv__dot--ok {
+    background: var(--ok);
+  }
+
+  .resv__dot--wait {
+    background: #ffb454;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+
+  .order {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-3);
+  }
+
+  .order__id {
+    color: var(--text-2);
+  }
+
+  .order__bar {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.09);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .order__bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), rgba(200, 255, 77, 0.4));
+    border-radius: 4px;
+  }
+
+  .order__s--ok {
+    color: var(--ok);
+  }
+
+  .delivery {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    flex-wrap: wrap;
+  }
+
+  .delivery__ch {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 1px solid var(--line-strong);
+    border-radius: 100px;
+    padding: 0.25rem 0.55rem;
+    color: var(--text-3);
+  }
+
+  .delivery__ch--acc {
+    border-color: var(--accent-line);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .menu__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+  }
+
+  .menu__item {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0.65rem;
+    background: rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .menu__item--acc {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .menu__n {
+    font-size: 0.72rem;
+    color: var(--text-2);
+  }
+
+  .menu__p {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  /* ---- Company ---- */
+  .comp__kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .comp__kpi {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.035);
+    padding: 0.7rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .comp__kpi--acc {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .comp__kpi--acc .cv__kpi-v {
+    color: var(--accent);
+  }
+
+  .comp__kanban {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+  }
+
+  .kcol {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(8, 9, 12, 0.55);
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .kcol__h {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-3);
+  }
+
+  .kcard {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.045);
+    padding: 0.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .kcard--acc {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .kcard--done {
+    opacity: 0.6;
+  }
+
+  .kcard__t {
+    font-size: 0.7rem;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .kcard__m {
+    font-family: var(--font-mono);
+    font-size: 0.53rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+
+  .kcard__prog {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .kcard__prog i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+  }
+
+  .comp__auto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    border: 1px dashed var(--accent-line);
+    border-radius: 9px;
+    background: var(--accent-soft);
+    padding: 0.7rem 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .comp__auto-line {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .comp__auto-line b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .comp__auto-badge {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 0.3rem 0.6rem;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  /* ---- Marketing ---- */
+  .mkt__funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 0.85rem;
+  }
+
+  .fun {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .fun__stage {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+  }
+
+  .fun__bar {
+    height: 9px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+
+  .fun__bar i {
+    display: block;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 5px;
+    animation: funGrow 1.2s var(--ease) backwards;
+    transform-origin: left;
+  }
+
+  .fun--acc .fun__bar i {
+    background: var(--accent);
+    box-shadow: 0 0 18px -4px rgba(200, 255, 77, 0.7);
+  }
+
+  @keyframes funGrow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  .fun__n {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-2);
+    min-width: 42px;
+    text-align: right;
+  }
+
+  .fun--acc .fun__n {
+    color: var(--accent);
+  }
+
+  .mkt__pipe {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 0.85rem;
+  }
+
+  .pipe {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  .pipe__step {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    padding: 0.45rem 0.55rem;
+    background: rgba(8, 9, 12, 0.55);
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pipe__step--acc {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .pipe__n {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+    border-radius: 4px;
+    width: 16px;
+    height: 16px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .pipe__t {
+    font-size: 0.65rem;
+    color: var(--text-2);
+    line-height: 1.25;
+  }
+
+  .pipe__arr {
+    width: 12px;
+    height: 1px;
+    background: var(--accent-line);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .pipe__arr::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    border-left: 4px solid var(--accent-line);
+    border-top: 2.5px solid transparent;
+    border-bottom: 2.5px solid transparent;
+  }
+
+  .mkt__landing {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0.7rem;
+  }
+
+  .mkt__landing-preview {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(8, 9, 12, 0.55);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .ml-line {
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .ml-line--h {
+    height: 11px;
+    background: rgba(255, 255, 255, 0.75);
+    width: 85%;
+  }
+
+  .ml-line--short {
+    width: 60%;
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .ml-cta {
+    height: 20px;
+    width: 76px;
+    border-radius: 5px;
+    background: var(--accent);
+    margin-top: 0.3rem;
+    box-shadow: 0 0 22px -6px rgba(200, 255, 77, 0.7);
+  }
+
+  .mkt__landing-data {
+    border: 1px solid var(--accent-line);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    justify-content: center;
+  }
+
+  .mkt__landing-data .cv__kpi-v {
+    color: var(--accent);
+  }
+
+  .mkt__spark svg {
+    width: 100%;
+    height: 28px;
+    margin-top: 0.3rem;
+  }
+
+  .mkt__spark path {
+    stroke-dasharray: 160;
+    stroke-dashoffset: 160;
+    animation: draw 2.4s var(--ease) 0.5s forwards;
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ---- Custom ---- */
+  .cust__layout {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: rgba(8, 9, 12, 0.55);
+    padding: 0.7rem;
+  }
+
+  .cust__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    border-right: 1px solid var(--line);
+    padding-right: 0.6rem;
+  }
+
+  .cust__logo {
+    height: 22px;
+    border-radius: 5px;
+    background: var(--accent);
+    margin-bottom: 0.4rem;
+    opacity: 0.9;
+  }
+
+  .cust__nav {
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.13);
+  }
+
+  .cust__nav--on {
+    background: var(--accent);
+  }
+
+  .cust__nav--short {
+    width: 65%;
+  }
+
+  .cust__main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .cust__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .cust__title {
+    height: 10px;
+    width: 130px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.7);
+  }
+
+  .cust__btn {
+    height: 20px;
+    width: 62px;
+    border-radius: 5px;
+    background: var(--accent);
+  }
+
+  .cust__cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .cust__card {
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.045);
+    padding: 0.55rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .cust__card--acc {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+
+  .cust__card-t {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-2);
+  }
+
+  .cust__card--acc .cust__card-t {
+    color: var(--accent);
+  }
+
+  .cust__card-v {
+    font-size: 0.68rem;
+    color: var(--text-3);
+  }
+
+  .cust__chart {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 0.6rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .cust__chart-h {
+    display: block;
+    height: 7px;
+    width: 90px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.18);
+    margin-bottom: 0.55rem;
+  }
+
+  .cust__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 62px;
+  }
+
+  .cust__bars i {
+    flex: 1;
+    height: var(--h);
+    background: linear-gradient(180deg, var(--accent), rgba(200, 255, 77, 0.12));
+    border-radius: 3px 3px 0 0;
+    transform-origin: bottom;
+    animation: barGrow 0.9s var(--ease) backwards;
+  }
+
+  @keyframes barGrow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  .cust__foot {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cust__foot-chip {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border: 1px solid var(--line-strong);
+    border-radius: 100px;
+    padding: 0.3rem 0.65rem;
+    color: var(--text-3);
+  }
+
+  .cust__foot-chip--acc {
+    border-color: var(--accent-line);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* ---- CTA final de sección ---- */
+  .examples__cta {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .examples__cta p {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    letter-spacing: -0.02em;
+    max-width: 24ch;
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 980px) {
+    .examples__head {
+      grid-template-columns: 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    .case,
+    .case:nth-child(even) {
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+
+    .case:nth-child(even) .case__info {
+      order: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .retail__top,
+    .comp__kpis {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .retail__kpi:last-child,
+    .comp__kpi:last-child {
+      display: none;
+    }
+
+    .resto__cols,
+    .comp__kanban,
+    .menu__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mkt__landing {
+      grid-template-columns: 1fr;
+    }
+
+    .pipe {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .pipe__arr {
+      width: 1px;
+      height: 12px;
+      align-self: center;
+      background: var(--accent-line);
+    }
+
+    .pipe__arr::after {
+      display: none;
+    }
+
+    .sync {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .sync__hub {
+      flex-direction: row;
+      justify-self: center;
+    }
+
+    .fun {
+      grid-template-columns: 76px minmax(0, 1fr) auto;
+      gap: 0.45rem;
+    }
+
+    .examples__cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .cust__layout {
+      grid-template-columns: 54px minmax(0, 1fr);
+    }
+
+    .trow {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .trow span:nth-child(2) {
+      display: none;
+    }
+  }
+</style>

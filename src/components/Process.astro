@@ -1,0 +1,297 @@
+---
+const steps = [
+  {
+    n: '01',
+    title: 'Entendemos tu negocio',
+    desc: 'Analizamos tus necesidades, procesos y objetivos. Antes de proponer nada, sabemos exactamente qué problema hay que resolver.',
+    meta: 'diagnóstico',
+    output: 'entregable: alcance definido',
+  },
+  {
+    n: '02',
+    title: 'Diseñamos la solución',
+    desc: 'Definimos la mejor alternativa tecnológica para resolver el problema: alcance, prioridades, tiempos y una propuesta clara.',
+    meta: 'propuesta',
+    output: 'entregable: plan y presupuesto',
+  },
+  {
+    n: '03',
+    title: 'Desarrollamos',
+    desc: 'Construimos, integramos y probamos la solución. Trabajamos en ciclos cortos, con avances visibles y tu feedback de por medio.',
+    meta: 'construcción',
+    output: 'entregable: solución funcionando',
+  },
+  {
+    n: '04',
+    title: 'Lanzamos y evolucionamos',
+    desc: 'Implementamos el proyecto, capacitamos a tu equipo y podemos acompañar el crecimiento con mejoras continuas.',
+    meta: 'producción',
+    output: 'entregable: soporte y evolución',
+  },
+]
+---
+
+<section class="section process" id="proceso">
+  <div class="container">
+    <header class="section-head process__head">
+      <p class="eyebrow" data-reveal>04 · Cómo trabajamos</p>
+      <h2 class="section-title" data-reveal style="--reveal-delay:.08s">
+        De un problema a una solución.
+      </h2>
+      <p class="section-lead" data-reveal style="--reveal-delay:.16s">
+        Un proceso simple, sin vueltas ni sorpresas. Siempre sabés en qué etapa estamos,
+        qué se está haciendo y qué sigue.
+      </p>
+    </header>
+
+    <ol class="timeline">
+      {
+        steps.map((s, i) => (
+          <li class="step" data-reveal style={`--reveal-delay:${i * 0.1}s`}>
+            <div class="step__marker" aria-hidden="true">
+              <span class="step__dot">{s.n}</span>
+              {i < steps.length - 1 && <span class="step__line" />}
+            </div>
+            <div class="step__content">
+              <span class="step__meta mono">{s.meta}</span>
+              <h3 class="step__title">{s.title}</h3>
+              <p class="step__desc">{s.desc}</p>
+              <span class="step__output mono">{s.output}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="process__note" data-reveal>
+      <span class="process__note-mark" aria-hidden="true">//</span>
+      <p>
+        Cada proyecto tiene su ritmo. Lo que no cambia: comunicación directa, avances
+        visibles y un solo interlocutor desde el primer día.
+      </p>
+      <a class="btn btn--ghost" href="#contacto">
+        Agendar una conversación
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process__head {
+    max-width: 640px;
+  }
+
+  /* ============ Timeline ============ */
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2.5vw, 2rem);
+    position: relative;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    position: relative;
+  }
+
+  .step__marker {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+
+  .step__dot {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 1;
+    transition:
+      background-color 0.4s var(--ease),
+      color 0.4s var(--ease),
+      transform 0.4s var(--ease);
+  }
+
+  .step:hover .step__dot {
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-3px);
+  }
+
+  .step__line {
+    flex: 1;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--line-strong) 0 6px,
+      transparent 6px 12px
+    );
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step__line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: lineRun 3.2s linear infinite;
+  }
+
+  @keyframes lineRun {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  .step:last-child .step__line {
+    display: none;
+  }
+
+  .step__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-right: clamp(0rem, 1vw, 1rem);
+  }
+
+  .step__meta {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--text-3);
+  }
+
+  .step__title {
+    font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+    letter-spacing: -0.025em;
+    font-weight: 500;
+  }
+
+  .step__desc {
+    color: var(--text-2);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .step__output {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--accent);
+    border-top: 1px solid var(--line);
+    padding-top: 0.7rem;
+    margin-top: 0.3rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  /* ============ Nota ============ */
+  .process__note {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, rgba(21, 25, 34, 0.7), rgba(11, 14, 19, 0.5));
+    padding: clamp(1.5rem, 3vw, 2.4rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(1.2rem, 3vw, 2.5rem);
+    flex-wrap: wrap;
+  }
+
+  .process__note-mark {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .process__note p {
+    flex: 1;
+    min-width: 260px;
+    color: var(--text-2);
+    max-width: 62ch;
+  }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 900px) {
+    .timeline {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .step {
+      flex-direction: row;
+      gap: 1.4rem;
+    }
+
+    .step__marker {
+      flex-direction: column;
+      align-items: center;
+      align-self: stretch;
+    }
+
+    .step__line {
+      width: 1px;
+      height: auto;
+      flex: 1;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--line-strong) 0 6px,
+        transparent 6px 12px
+      );
+    }
+
+    .step__line::after {
+      background: linear-gradient(180deg, transparent, var(--accent), transparent);
+      animation: lineRunY 3.2s linear infinite;
+    }
+
+    @keyframes lineRunY {
+      from {
+        transform: translateY(-100%);
+      }
+      to {
+        transform: translateY(100%);
+      }
+    }
+
+    .step__content {
+      padding-bottom: clamp(2rem, 5vw, 3rem);
+      padding-right: 0;
+    }
+
+    .step__output {
+      margin-top: 0.1rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .process__note {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .process__note .btn {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap generado en build (src/config/site.js => siteUrl)
+Sitemap: https://www.koderix.com/sitemap-index.xml
+
+# Bloqueo de rutas de desarrollo / assets internos
+Disallow: /_astro/
+Disallow: /_image

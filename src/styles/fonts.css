@@ -1,0 +1,28 @@
+/* Tipografías servidas desde /fonts (solo subset latino, lo que usa el copy en español).
+   Se cargan con font-display: swap para no bloqueiar el render.
+   Los @font-face manuales evitan generar 16 variantes de archivo (cirílico, griego,
+   vietnamita, etc.) que no se usan. */
+
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2-variations");
+}
